@@ -46,7 +46,7 @@ Insulation: `1/U_new = 1/U_old + thickness/k`. Daily heat gain is the sum of pos
 | Value | Used | Source |
 |---|---|---|
 | Absorptance, unpainted metal | 0.6 new, 0.7 old | [CoolCalifornia](https://coolcalifornia.arb.ca.gov/roof-product-comparison) |
-| Absorptance, white paint | 0.4 (conservative) | same |
+| Absorptance, white paint | 0.4 (aged reflectance 0.6, since a = 1 - reflectance) | [Akbari and Menon, Lawrence Berkeley National Laboratory](https://digital.library.unt.edu/ark:/67531/metadc933566/m2/1/high_res_d/962706.pdf) |
 | Emissivity, galvanized metal | 0.23 new, 0.88 old | [Engineering Toolbox](https://www.google.co.il/amp/s/www.engineeringtoolbox.com/amp/emissivity-coefficients-d_447.html) |
 | Emissivity, white coating | 0.87 | [ENERGY STAR list (archive)](https://webarchive.library.unt.edu/eot2008/20081106014250/http:/www.energystar.gov/ia/products/prod_lists/roofs_prod_list.pdf) |
 | k, rice husk / coconut fibre | 0.049 / 0.055 W/mK | [Yarbrough et al.](https://corpora.tika.apache.org/base/docs/govdocs1/063/063234.pdf) |

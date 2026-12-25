@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AtapSejuk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+         :root {
+            --bg: #eef3f4;
+            --ink: #17323c;
+            --card: #fff;
+            --line: #b9c9ce;
+            --hot: #c2410c;
+            --cool: #0f766e;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+             :root {
+                color-scheme: dark;
+                --bg: #102027;
+                --ink: #e3eef0;
+                --card: #172e37;
+                --line: #365560;
+                --hot: #fb923c;
+                --cool: #5eead4;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.5 Barlow, sans-serif;
+        }
+        
+        header {
+            padding: 24px 16px 36px;
+            background: repeating-linear-gradient( 90deg, #8fa6ad 0 10px, #c7d5d9 10px 18px, #a7bac0 18px 24px);
+            color: #102027;
+        }
+        
+        h1 {
+            font: 700 48px/1 "Barlow Condensed", sans-serif;
+            margin: 0;
+        }
+        
+        main {
+            max-width: 820px;
+            margin: auto;
+            padding: 16px;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 8px;
+            font: inherit;
+            color: inherit;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+        
+        button {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        section {
+            margin: 28px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        td,
+        th {
+            padding: 6px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+        
+        #card {
+            background: var(--card);
+            border-left: 6px solid var(--cool);
+            padding: 14px;
+            white-space: pre-wrap;
+        }
+        
+        .scroll {
+            overflow-x: auto;
+        }
+        
+        input,
+        select,
+        button {
+            min-height: 48px;
+            border-radius: 10px;
+        }
+        
+        h2 {
+            font: 700 26px "Barlow Condensed", sans-serif;
+            margin: 0 0 8px;
+        }
+        
+        #roofs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        #roofs button {
+            padding: 10px 4px;
+            border-width: 2px;
+        }
+        
+        #roofs button[aria-pressed="true"] {
+            border-color: var(--cool);
+            background: color-mix(in srgb, var(--cool) 18%, var(--card));
+        }
+        
+        #roofs svg {
+            display: block;
+            width: 100%;
+            height: 44px;
+        }
+        
+        #hero {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        #houses {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        #houses figure {
+            margin: 0;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        #houses svg {
+            width: 100%;
+        }
+        
+        #big {
+            font: 700 56px/1 "Barlow Condensed", sans-serif;
+            color: var(--cool);
+        }
+        
+        #copy {
+            background: var(--cool);
+            color: var(--bg);
+            margin-top: 8px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 32px 16px;
+            border-bottom: 6px solid var(--cool);
+        }
+        
+        header h1,
+        header #tag {
+            display: inline-block;
+            background: #fffffff0;
+            padding: 4px 16px;
+            border-radius: 8px;
+        }
+        
+        header h1 {
+            margin-bottom: 8px;
+        }
+        
+        header div {
+            font-weight: 600;
+        }
+        
+        main>section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        #lang {
+            display: block;
+            margin-left: auto;
+            border-radius: 24px;
+            padding: 0 16px;
+        }
+        
+        #hero {
+            border: 2px solid var(--cool);
+            box-shadow: 0 8px 24px #0002;
+        }
+        
+        input[type="range"] {
+            accent-color: var(--cool);
+            padding: 0;
+            border: 0;
+        }
+        
+        output {
+            display: block;
+            font: 700 28px "Barlow Condensed", sans-serif;
+            color: var(--cool);
+        }
+        
+        .opt {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+        
+        .opt.top {
+            border: 2px solid var(--cool);
+        }
+        
+        .opt b {
+            font-size: 22px;
+            color: var(--cool);
+            white-space: nowrap;
+        }
+        
+        .bar {
+            height: 8px;
+            border-radius: 8px;
+            background: var(--cool);
+            margin-top: 6px;
+        }
+        
+        details {
+            margin: 12px 0;
+        }
+        
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 10px 0;
+        }
+        
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--hot);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>AtapSejuk</h1>
+        <div id="tag"></div>
+    </header>
+    <main>
+        <button id="lang" style="width: auto">English / Indonesia</button>
+        <section>
+            <h2 id="q1"></h2>
+            <div id="roofs"></div>
+        </section>
+        <section>
+            <h2 id="q2"></h2>
+            <div class="grid" id="form"></div>
+        </section>
+        <div id="hero" aria-live="polite">
+            <div id="houses"></div>
+            <div id="big"></div>
+            <div id="say"></div>
+        </div>
+        <p id="status"></p>
+        <details>
+            <summary id="h0"></summary>
+            <canvas id="chart" height="200"></canvas>
+        </details>
+        <section class="scroll">
+            <h2 id="h1"></h2>
+            <div id="rank"></div>
+        </section>
+        <section>
+            <h2 id="h2"></h2>
+            <div id="card"></div>
+            <button id="copy"></button>
+        </section>
+        <details>
+            <summary id="h3"></summary>
+            <div class="grid" id="adv"></div>
+            <p id="model"></p>
+        </details>
+        <details>
+            <summary id="h4"></summary>
+            <div class="grid" id="ver"></div>
+            <p id="vres"></p>
+        </details>
+    </main>
+    <script>
+        let en = true,
+            wx,
+            chart,
+            plan = "";
+        const t = (i, e) => (en ? e : i),
+            $ = (id) => document.getElementById(id);
+        const cities = {
+            Jakarta: [-6.2, 106.8],
+            Surabaya: [-7.25, 112.75],
+            Medan: [3.59, 98.67],
+            Makassar: [-5.15, 119.43],
+            Kupang: [-10.17, 123.6],
+        };
+        const roofs = {
+            old: {
+                id: "Seng lama/kusam",
+                en: "Old metal sheet",
+                a: 0.7,
+                e: 0.88,
+                U: 6,
+            },
+            new: {
+                id: "Seng baru",
+                en: "New metal sheet",
+                a: 0.6,
+                e: 0.23,
+                U: 6
+            },
+            tile: {
+                id: "Genteng tanah liat",
+                en: "Clay tile",
+                a: 0.6,
+                e: 0.9,
+                U: 4.5,
+            },
+        };
+        const ins = [{
+            id: "Tanpa insulasi",
+            en: "No insulation",
+            d: 0,
+            k: 1,
+            c: "p0"
+        }, {
+            id: "Sekam 3 cm",
+            en: "Rice husk 3 cm",
+            d: 0.03,
+            k: 0.049,
+            c: "s3"
+        }, {
+            id: "Sekam 5 cm",
+            en: "Rice husk 5 cm",
+            d: 0.05,
+            k: 0.049,
+            c: "s5"
+        }, {
+            id: "Serat kelapa 3 cm",
+            en: "Coconut fibre 3 cm",
+            d: 0.03,
+            k: 0.055,
+            c: "k3",
+        }, {
+            id: "Serat kelapa 5 cm",
+            en: "Coconut fibre 5 cm",
+            d: 0.05,
+            k: 0.055,
+            c: "k5",
+        }, ];
+        const price = {
+            p0: 0,
+            paint: 25000,
+            s3: 20000,
+            s5: 28000,
+            k3: 30000,
+            k5: 45000,
+        };
+        const state = {
+            city: "Jakarta",
+            roof: "old",
+            area: 30,
+            budget: 1000000,
+            h: 12,
+            Ti: 30,
+            sky: 8,
+            mT: "",
+            mG: 900,
+            mA: 32,
+        };
+
+        function field(box, key, label, opts) {
+            const l = document.createElement("label");
+            l.textContent = label;
+            const el = document.createElement(opts ? "select" : "input");
+            if (opts) opts.forEach(([v, n]) => el.add(new Option(n, v)));
+            else el.type = "number";
+            const obj = key in price ? price : state;
+            el.value = obj[key];
+            el.onchange = () => {
+                obj[key] = opts ?
+                    el.value :
+                    el.value === "" ?
+                    "" :
+                    Math.max(0, +el.value);
+                key === "city" ? load() : render();
+            };
+            l.append(el);
+            $(box).append(l);
+            if (key === "budget") {
+                el.type = "range";
+                el.min = 0;
+                el.max = Math.max(5000000, obj[key]);
+                el.step = 50000;
+                el.value = obj[key];
+                const o = document.createElement("output");
+                o.textContent = rp(obj[key]);
+                l.append(o);
+                el.oninput = () => {
+                    state.budget = +el.value;
+                    o.textContent = rp(state.budget);
+                    render();
+                };
+            }
+        }
+
+        function ts(G, Ta, a, e, U) {
+            let lo = 250,
+                hi = 450;
+            const A = Ta + 273.15,
+                S = A - state.sky,
+                I = state.Ti + 273.15;
+            for (let i = 0; i < 50; i++) {
+                const x = (lo + hi) / 2;
+                const f =
+                    a * G -
+                    state.h * (x - A) -
+                    e * 5.67e-8 * (x ** 4 - S ** 4) -
+                    U * (x - I);
+                f > 0 ? (lo = x) : (hi = x);
+            }
+            return lo - 273.15;
+        }
+
+        function sim(paint, i) {
+            const r = roofs[state.roof],
+                a = paint ? 0.4 : r.a,
+                e = paint ? 0.87 : r.e,
+                U = 1 / (1 / r.U + i.d / i.k);
+            const T = wx.G.map((G, h) => ts(G, wx.T[h], a, e, U)),
+                q = T.map((x) => U * (x - state.Ti));
+            return {
+                T,
+                q,
+                day: q.reduce((s, v) => s + Math.max(v, 0), 0),
+                paint,
+                i,
+                cost: ((paint ? price.paint : 0) + price[i.c]) * state.area,
+            };
+        }
+        const name = (s) => [
+                s.paint ? t("Cat putih", "White paint") : "",
+                s.i.d ? s.i[en ? "en" : "id"] : "",
+            ]
+            .filter(Boolean)
+            .join(" + ");
+        const rp = (n) =>
+            "Rp" + Math.round(n).toLocaleString(en ? "en-US" : "id-ID");
+        async function load() {
+            const [la, lo] = cities[state.city];
+            try {
+                const r = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,shortwave_radiation&forecast_days=1&timezone=auto`,
+                );
+                const d = (await r.json()).hourly;
+                wx = {
+                    G: d.shortwave_radiation,
+                    T: d.temperature_2m,
+                    date: d.time[0].slice(0, 10),
+                };
+                if (wx.G.concat(wx.T).some((v) => v == null)) throw 0;
+            } catch (x) {
+                const h = [...Array(24).keys()];
+                wx = {
+                    G: h.map((i) =>
+                        Math.max(0, 900 * Math.sin((Math.PI * (i - 6)) / 12)),
+                    ),
+                    T: h.map((i) => 28 + 4 * Math.sin((Math.PI * (i - 8)) / 12)),
+                    date: null,
+                };
+            }
+            render();
+        }
+
+        function form() {
+            ["form", "adv", "ver"].forEach((id) => ($(id).innerHTML = ""));
+            field(
+                "form",
+                "city",
+                t("Kota", "City"),
+                Object.keys(cities).map((c) => [c, c]),
+            );
+            field("form", "area", t("Luas atap (m²)", "Roof area (m²)"));
+            field("form", "budget", "Budget (Rp)");
+            [
+                ["paint", t("Cat putih", "White paint")],
+                ...ins.slice(1).map((i) => [i.c, i[en ? "en" : "id"]]),
+            ].forEach(([k, n]) => field("adv", k, n + " (Rp/m²)"));
+            field("adv", "h", t("Konveksi h", "Convection h"));
+            field("adv", "Ti", t("Suhu dalam °C", "Indoor °C"));
+            field("ver", "mT", t("Suhu atap terukur °C", "Measured roof °C"));
+            field("ver", "mG", t("Matahari W/m²", "Sunlight W/m²"));
+            field("ver", "mA", t("Suhu udara °C", "Air °C"));
+            $("tag").textContent = t(
+                "Cek dulu dinginnya, baru beli bahannya.",
+                "Check the cooling before you buy.",
+            );
+            roofCards();
+            $("q1").textContent = t(
+                "1. Atap rumahmu seperti apa?",
+                "1. What is your roof like?",
+            );
+            $("q2").textContent = t(
+                "2. Isi kota, luas atap, dan uang yang tersedia",
+                "2. Enter city, roof area and budget",
+            );
+            $("h0").textContent = t(
+                "Lihat grafik panas 24 jam",
+                "See the 24-hour heat chart",
+            );
+            $("h1").textContent = t(
+                "Pilihan dalam budget",
+                "Options within budget",
+            );
+            $("h2").textContent = t("Kartu rencana", "Action plan");
+            $("h3").textContent = t(
+                "Harga contoh dan asumsi (bisa diubah)",
+                "Example prices and assumptions (editable)",
+            );
+            $("h4").textContent = t(
+                "Cocokkan dengan pengukuran",
+                "Compare with a measurement",
+            );
+            $("copy").textContent = t("Salin rencana", "Copy plan");
+            $("model").textContent = t(
+                "Model kondisi tunak per jam. Bukan prediksi suhu ruangan; penyimpanan panas tidak dihitung. Harga hanya contoh.",
+                "Hourly steady-state model. It does not predict room temperature and ignores heat storage. Prices are examples only.",
+            );
+        }
+        const house = (c, label) =>
+            `<figure><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M18 38h64v38H18z" fill="#c7d5d9"/><path d="M8 42 50 10l42 32z" fill="${c}"/><path d="M42 52h16v24H42z" fill="#17323c"/></svg><figcaption>${label}</figcaption></figure>`;
+
+        function roofCards() {
+            $("roofs").innerHTML = "";
+            const col = {
+                old: "#9a6b4f",
+                new: "#a7bac0",
+                tile: "#c2562f"
+            };
+            Object.entries(roofs).forEach(([k, v]) => {
+                const el = document.createElement("button");
+                el.setAttribute("aria-pressed", state.roof === k);
+                el.innerHTML = `<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 28 30 4l28 24z" fill="${col[k]}"/></svg>${v[en ? "en" : "id"]}`;
+                el.onclick = () => {
+                    state.roof = k;
+                    roofCards();
+                    render();
+                };
+                $("roofs").append(el);
+            });
+        }
+
+        function render() {
+            if (!wx) return;
+            const base = sim(false, ins[0]);
+            const all = [false, true]
+                .flatMap((p) => ins.map((i) => sim(p, i)))
+                .slice(1);
+            const ok = all
+                .filter((s) => s.cost <= state.budget && s.day < base.day)
+                .sort((a, b) => a.day - b.day || a.cost - b.cost);
+            const best = ok[0],
+                cut = (s) =>
+                base.day ? Math.round(100 * (1 - s.day / base.day)) : 0;
+            $("status").textContent = wx.date ?
+                t("Cuaca prakiraan Open-Meteo, ", "Open-Meteo forecast, ") + wx.date :
+                t(
+                    "Cuaca contoh (data online tidak tersedia).",
+                    "Sample weather (online data unavailable).",
+                );
+            $("rank").innerHTML =
+                ok
+                .slice(0, 3)
+                .map(
+                    (x, n) =>
+                    `<div class="opt${n ? "" : " top"}"><div style="flex:1">${n ? "" : "⭐ " + t("Disarankan", "Recommended") + "<br>"}<strong>${name(x)}</strong><br>${rp(x.cost)}<div class="bar" style="width:${Math.max(0, cut(x))}%"></div></div><b>-${cut(x)}%</b></div>`,
+                )
+                .join("") ||
+                t(
+                    "Geser budget untuk melihat pilihan.",
+                    "Move the budget slider to see options.",
+                );
+            plan = best ?
+                `${name(best)}\n${t("Perkiraan biaya", "Estimated cost")}: ${rp(best.cost)} (${state.area} m²)\n${t("Panas masuk dari atap berkurang", "Roof heat gain reduced by")} ~${cut(best)}%\n\n${t("Keselamatan: pakai tukang untuk kerja di atap. Lindungi serat dari air, api, dan hama. Jika atap mengandung asbes, jangan disikat, diamplas, atau dibor; hubungi ahli.", "Safety: hire a roofer for work at height. Protect fibres from water, fire and pests. If the roof contains asbestos, do not brush, sand or drill it; call a specialist.")}` :
+                t(
+                    "Belum ada solusi dalam budget ini. Naikkan budget atau periksa harga.",
+                    "No option fits this budget. Raise it or check prices.",
+                );
+            $("card").textContent = plan;
+            $("houses").innerHTML =
+                house("#dc4a1c", t("Sekarang", "Now")) +
+                house(
+                    best ? `hsl(${15 + 1.7 * cut(best)} 70% 42%)` : "#dc4a1c",
+                    t("Setelah diperbaiki", "After upgrade"),
+                );
+            $("big").textContent = best ? cut(best) + "%" : "-";
+            $("say").textContent = best ?
+                t(
+                    `lebih sedikit panas masuk dari atap. Pilih: ${name(best)}, sekitar ${rp(best.cost)}.`,
+                    `less heat through the roof. Choose: ${name(best)}, about ${rp(best.cost)}.`,
+                ) :
+                t(
+                    "Belum ada pilihan dalam budget ini.",
+                    "No option fits this budget.",
+                );
+            const line = (l, d, c) => ({
+                label: l,
+                data: d,
+                borderColor: c,
+                pointRadius: 0,
+            });
+            chart && chart.destroy();
+            if (window.Chart)
+                chart = new Chart($("chart"), {
+                    type: "line",
+                    data: {
+                        labels: [...Array(24).keys()].map((h) => h + ":00"),
+                        datasets: [
+                            line(
+                                t("Panas masuk sekarang (W/m²)", "Heat in now (W/m²)"),
+                                base.q,
+                                "#c2410c",
+                            ),
+                            ...(best ?
+                                [
+                                    line(
+                                        t("Setelah perbaikan", "After upgrade"),
+                                        best.q,
+                                        "#0f9488",
+                                    ),
+                                ] :
+                                []),
+                        ],
+                    },
+                });
+            const r = roofs[state.roof];
+            $("vres").textContent =
+                state.mT === "" ?
+                t(
+                    "Isi suhu atap yang kamu ukur (atap sekarang).",
+                    "Enter the roof temperature you measured (current roof).",
+                ) :
+                (() => {
+                    const p = ts(state.mG, state.mA, r.a, r.e, r.U);
+                    return `${t("Prediksi", "Predicted")} ${p.toFixed(1)}°C, ${t("selisih", "difference")} ${(state.mT - p).toFixed(1)}°C`;
+                })();
+        }
+        $("lang").onclick = () => {
+            en = !en;
+            document.documentElement.lang = en ? "en" : "id";
+            form();
+            render();
+        };
+        $("copy").onclick = () =>
+            navigator.clipboard
+            .writeText(plan)
+            .then(
+                () => ($("copy").textContent = t("Rencana disalin", "Plan copied")),
+            );
+        form();
+        load();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+# AtapSejuk
+
+**Check the cooling before you buy.**
+
+A browser tool that helps households without air conditioning compare affordable roof upgrades within their budget.
+
+- **Challenge:** Future Materials Innovation Challenge 2026
+- **Track:** Sustainable Materials
+- **Live demo:** _add your GitHub Pages link_
+- **Video:** _add your video link_
+
+## The problem
+Sun-exposed roofs, especially metal sheets, pass heat indoors. Households with limited money cannot easily tell which fix is worth buying.
+
+## The solution
+1. Pick a roof type: old metal, new metal or clay tile.
+2. Set the city, roof area and budget.
+3. See the estimated reduction in roof heat gain, the best options and a short action plan.
+
+## Features
+- 24-hour simulation using Open-Meteo forecast data, with built-in sample weather as a fallback
+- Compares white paint, rice husk and coconut fibre insulation, and combinations
+- Budget slider, top three options and a copyable plan with safety notes
+- Editable prices and assumptions
+- Comparison with a measured roof temperature
+- English and Indonesian interface
+
+## Scientific principle
+For each hour, the roof surface temperature `Ts` is solved by bisection:
+
+```
+a*G = h(Ts - Ta) + e*sigma(Ts^4 - Tsky^4) + U(Ts - Ti)
+```
+
+| Symbol | Meaning |
+|---|---|
+| a, e | solar absorptance, thermal emissivity |
+| G, Ta | sunlight (W/m2), air temperature |
+| h | convection coefficient |
+| U | heat transfer coefficient through the roof |
+| Ti, Tsky | indoor and sky temperature (Kelvin in the equation) |
+
+Insulation: `1/U_new = 1/U_old + thickness/k`. Daily heat gain is the sum of positive `U(Ts - Ti)` over 24 hours (Wh/m2).
+
+## Values and sources
+| Value | Used | Source |
+|---|---|---|
+| Absorptance, unpainted metal | 0.6 new, 0.7 old | [CoolCalifornia](https://coolcalifornia.arb.ca.gov/roof-product-comparison) |
+| Absorptance, white paint | 0.4 (conservative) | same |
+| Emissivity, galvanized metal | 0.23 new, 0.88 old | [Engineering Toolbox](https://www.google.co.il/amp/s/www.engineeringtoolbox.com/amp/emissivity-coefficients-d_447.html) |
+| Emissivity, white coating | 0.87 | [ENERGY STAR list (archive)](https://webarchive.library.unt.edu/eot2008/20081106014250/http:/www.energystar.gov/ia/products/prod_lists/roofs_prod_list.pdf) |
+| k, rice husk / coconut fibre | 0.049 / 0.055 W/mK | [Yarbrough et al.](https://corpora.tika.apache.org/base/docs/govdocs1/063/063234.pdf) |
+
+**Assumptions without a cited source:** clay tile properties, bare-roof U (6 metal, 4.5 tile), h = 12 W/m2K, Tsky = Ta - 8 K, Ti = 30 C, and all prices.
+
+## Example result
+Old metal roof, 30 m2, Rp1,000,000 budget, **sample weather**: 5 cm rice husk, about Rp840,000, estimated **82% less heat gain through the roof**. This is a model output, not a measurement.
+
+## Example prices (per m2, editable)
+| White paint | Husk 3 cm | Husk 5 cm | Coconut 3 cm | Coconut 5 cm |
+|---|---|---|---|---|
+| Rp25,000 | Rp20,000 | Rp28,000 | Rp30,000 | Rp45,000 |
+
+## Run locally
+Open the folder in VS Code and start `index.html` with Live Server, or open the file in a browser. No API key or build step is needed. Internet is required for live weather, the chart library and fonts.
+
+## Deploy
+Push to GitHub, then **Settings > Pages > Deploy from a branch > main / root**.
+
+## Project structure
+```
+index.html   app (HTML, CSS, JavaScript)
+README.md    documentation
+```
+
+## Limitations
+- Hourly steady-state model: no heat storage, and no room temperature prediction
+- Not yet field validated
+- Paint soils and ages
+- Does not check roof structure or load
+
+## Safety
+Hire a roofer for work at height. Protect natural fibres from water, fire and pests. Do not brush, sand or drill asbestos roofing; call a specialist.
+
+## Impact and feasibility
+The tool explores low-cost materials, including agricultural by-products, and runs on a phone browser with no backend. Next steps: field tests, local price data and more materials.
+
+## Credits
+- Weather: [Open-Meteo](https://open-meteo.com)
+- Charts: [Chart.js](https://www.chartjs.org) 4.4.1
+- Font: Barlow (Google Fonts)
+- Demo video narration: Kokoro text-to-speech; music synthesized with code
+- Built with help from an AI assistant (Claude)

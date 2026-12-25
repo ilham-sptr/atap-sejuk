@@ -91,3 +91,12 @@ The tool explores low-cost materials, including agricultural by-products, and ru
 - Font: Barlow (Google Fonts)
 - Demo video narration: Kokoro text-to-speech; music synthesized with code
 - Built with help from an AI assistant (Claude)
+
+## Uncertainty range
+Each recommendation shows a range, found by rerunning the model with all low/high combinations of: h (current value ±3), bare roof absorptance, white paint absorptance (0.3–0.5), emissivity (±0.05) and insulation k (husk 0.046–0.057, coconut 0.045–0.060). Some of these bounds are our own assumptions. It is a sensitivity range, not a statistical confidence interval, and does not cover weather or model structure errors.
+
+## Roadmap
+1. Controlled test: two identical metal sheets, one painted, measured side by side.
+2. Temperature sensors (for example ESP32) on roofs before and after an upgrade.
+3. A model with heat storage and indoor temperature.
+4. Field trials in several homes, with local shop prices.

@@ -281,13 +281,54 @@
             outline: 3px solid var(--hot);
             outline-offset: 2px;
         }
+        
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 28px 16px;
+            text-align: center;
+        }
+        
+        header h1,
+        header #tag {
+            margin: 0;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+        }
+        
+        header .brand {
+            background: #fffffff2;
+            border-radius: 16px;
+            padding: 16px 24px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 4px 16px #0002;
+        }
+        
+        header h1 {
+            font-size: clamp(40px, 11vw, 56px);
+            color: #0f766e;
+        }
+        
+        header #tag {
+            display: block;
+            margin-top: 6px;
+            font-size: 16px;
+            line-height: 1.4;
+            text-wrap: balance;
+        }
     </style>
 </head>
 
 <body>
     <header>
-        <h1>AtapSejuk</h1>
-        <div id="tag"></div>
+        <div class="brand">
+            <h1>AtapSejuk</h1>
+            <div id="tag"></div>
+        </div>
     </header>
     <main>
         <button id="lang" style="width: auto">English / Indonesia</button>
@@ -302,6 +343,7 @@
         <div id="hero" aria-live="polite">
             <div id="houses"></div>
             <div id="big"></div>
+            <div id="rng" style="font-weight: 600"></div>
             <div id="say"></div>
         </div>
         <p id="status"></p>
@@ -356,7 +398,7 @@
                 en: "New metal sheet",
                 a: 0.6,
                 e: 0.23,
-                U: 6
+                U: 6,
             },
             tile: {
                 id: "Genteng tanah liat",
@@ -371,19 +413,19 @@
             en: "No insulation",
             d: 0,
             k: 1,
-            c: "p0"
+            c: "p0",
         }, {
             id: "Sekam 3 cm",
             en: "Rice husk 3 cm",
             d: 0.03,
             k: 0.049,
-            c: "s3"
+            c: "s3",
         }, {
             id: "Sekam 5 cm",
             en: "Rice husk 5 cm",
             d: 0.05,
             k: 0.049,
-            c: "s5"
+            c: "s5",
         }, {
             id: "Serat kelapa 3 cm",
             en: "Coconut fibre 3 cm",
@@ -470,12 +512,48 @@
             }
             return lo - 273.15;
         }
+        // Uncertainty: rerun with low and high values of each uncertain input
+        function range(x) {
+            const roofA = {
+                old: [0.6, 0.7],
+                new: [0.5, 0.7],
+                tile: [0.5, 0.65],
+            }[state.roof];
+            const K = {
+                p0: [1, 1],
+                s3: [0.046, 0.057],
+                s5: [0.046, 0.057],
+                k3: [0.045, 0.06],
+                k5: [0.045, 0.06],
+            }[x.i.c];
+            const h0 = state.h,
+                out = [];
+            for (let m = 0; m < 32; m++) {
+                const b = (n) => (m >> n) & 1;
+                state.h = h0 + (b(0) ? 3 : -3);
+                const v = {
+                    a: roofA[b(1)],
+                    ap: b(2) ? 0.5 : 0.3,
+                    de: b(3) ? 0.05 : -0.05,
+                    k: x.i.d ? K[b(4)] : 1,
+                };
+                const base = sim(false, ins[0], v).day;
+                if (base) out.push(100 * (1 - sim(x.paint, x.i, v).day / base));
+            }
+            state.h = h0;
+            return out.length ?
+                `${Math.round(Math.min(...out))}–${Math.round(Math.max(...out))}%` :
+                "-";
+        }
 
-        function sim(paint, i) {
+        function sim(paint, i, v) {
             const r = roofs[state.roof],
-                a = paint ? 0.4 : r.a,
-                e = paint ? 0.87 : r.e,
-                U = 1 / (1 / r.U + i.d / i.k);
+                a = paint ? (v ? v.ap : 0.4) : v ? v.a : r.a,
+                e = Math.min(
+                    0.95,
+                    Math.max(0.05, (paint ? 0.87 : r.e) + (v ? v.de : 0)),
+                ),
+                U = 1 / (1 / r.U + i.d / (v && i.d ? v.k : i.k));
             const T = wx.G.map((G, h) => ts(G, wx.T[h], a, e, U)),
                 q = T.map((x) => U * (x - state.Ti));
             return {
@@ -584,7 +662,7 @@
             const col = {
                 old: "#9a6b4f",
                 new: "#a7bac0",
-                tile: "#c2562f"
+                tile: "#c2562f",
             };
             Object.entries(roofs).forEach(([k, v]) => {
                 const el = document.createElement("button");
@@ -622,7 +700,7 @@
                 .slice(0, 3)
                 .map(
                     (x, n) =>
-                    `<div class="opt${n ? "" : " top"}"><div style="flex:1">${n ? "" : "⭐ " + t("Disarankan", "Recommended") + "<br>"}<strong>${name(x)}</strong><br>${rp(x.cost)}<div class="bar" style="width:${Math.max(0, cut(x))}%"></div></div><b>-${cut(x)}%</b></div>`,
+                    `<div class="opt${n ? "" : " top"}"><div style="flex:1">${n ? "" : "⭐ " + t("Disarankan", "Recommended") + "<br>"}<strong>${name(x)}</strong><br>${rp(x.cost)}<br><small>${t("Rentang", "Range")}: ${range(x)}</small><div class="bar" style="width:${Math.max(0, cut(x))}%"></div></div><b>-${cut(x)}%</b></div>`,
                 )
                 .join("") ||
                 t(
@@ -630,7 +708,7 @@
                     "Move the budget slider to see options.",
                 );
             plan = best ?
-                `${name(best)}\n${t("Perkiraan biaya", "Estimated cost")}: ${rp(best.cost)} (${state.area} m²)\n${t("Panas masuk dari atap berkurang", "Roof heat gain reduced by")} ~${cut(best)}%\n\n${t("Keselamatan: pakai tukang untuk kerja di atap. Lindungi serat dari air, api, dan hama. Jika atap mengandung asbes, jangan disikat, diamplas, atau dibor; hubungi ahli.", "Safety: hire a roofer for work at height. Protect fibres from water, fire and pests. If the roof contains asbestos, do not brush, sand or drill it; call a specialist.")}` :
+                `${name(best)}\n${t("Perkiraan biaya", "Estimated cost")}: ${rp(best.cost)} (${state.area} m²)\n${t("Panas masuk dari atap berkurang", "Roof heat gain reduced by")} ~${cut(best)}% (${t("rentang", "range")} ${range(best)})\n\n${t("Keselamatan: pakai tukang untuk kerja di atap. Lindungi serat dari air, api, dan hama. Jika atap mengandung asbes, jangan disikat, diamplas, atau dibor; hubungi ahli.", "Safety: hire a roofer for work at height. Protect fibres from water, fire and pests. If the roof contains asbestos, do not brush, sand or drill it; call a specialist.")}` :
                 t(
                     "Belum ada solusi dalam budget ini. Naikkan budget atau periksa harga.",
                     "No option fits this budget. Raise it or check prices.",
@@ -643,6 +721,9 @@
                     t("Setelah diperbaiki", "After upgrade"),
                 );
             $("big").textContent = best ? cut(best) + "%" : "-";
+            $("rng").textContent = best ?
+                t("Rentang perkiraan: ", "Estimated range: ") + range(best) :
+                "";
             $("say").textContent = best ?
                 t(
                     `lebih sedikit panas masuk dari atap. Pilih: ${name(best)}, sekitar ${rp(best.cost)}.`,

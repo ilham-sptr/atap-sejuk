@@ -6,8 +6,8 @@ A browser tool that helps households without air conditioning compare affordable
 
 - **Challenge:** Future Materials Innovation Challenge 2026
 - **Track:** Sustainable Materials
-- **Live demo:** _add your GitHub Pages link_
-- **Video:** _add your video link_
+- **Live demo:** [AtapSejuk](https://atap-sejuk-app.vercel.app/)
+- **Video:** [Demo AtapSejuk](https://youtu.be/fNCGGUPluVI)
 
 ## The problem
 Sun-exposed roofs, especially metal sheets, pass heat indoors. Households with limited money cannot easily tell which fix is worth buying.
@@ -51,7 +51,7 @@ Insulation: `1/U_new = 1/U_old + thickness/k`. Daily heat gain is the sum of pos
 | Emissivity, white coating | 0.87 | [ENERGY STAR list (archive)](https://webarchive.library.unt.edu/eot2008/20081106014250/http:/www.energystar.gov/ia/products/prod_lists/roofs_prod_list.pdf) |
 | k, rice husk / coconut fibre | 0.049 / 0.055 W/mK | [Yarbrough et al.](https://corpora.tika.apache.org/base/docs/govdocs1/063/063234.pdf) |
 
-**Assumptions without a cited source:** clay tile properties, bare-roof U (6 metal, 4.5 tile), h = 12 W/m2K, Tsky = Ta - 8 K, Ti = 30 C, and all prices.
+**Assumptions and simplifications:** see "References for former assumptions" below. Clay tile U, indoor temperature, wind speed and all prices remain assumptions.
 
 ## Example result
 Old metal roof, 30 m2, Rp1,000,000 budget, **sample weather**: 5 cm rice husk, about Rp840,000, estimated **82% less heat gain through the roof**. This is a model output, not a measurement.
@@ -100,3 +100,13 @@ Each recommendation shows a range, found by rerunning the model with all low/hig
 2. Temperature sensors (for example ESP32) on roofs before and after an upgrade.
 3. A model with heat storage and indoor temperature.
 4. Field trials in several homes, with local shop prices.
+
+## References for former assumptions
+| Model value | Reference | Note |
+|---|---|---|
+| U = 6, bare metal roof | ISO 6946 inside surface resistance 0.17 m2K/W for downward heat flow, so U = 1/0.17 = 5.9 ([table](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-2a5a03fb-2487-471d-940e-fe554999c46c/c/neugebauer_kitchen_1_2018.pdf)) | Neglects the thin metal sheet; surface to indoor |
+| h = 12 | Wind correlation h = 5.7 + 3.8V ([ICME 2001 paper](https://me.buet.ac.bd/public/old/icme/icme2001/cdfiles/Papers/Thermal/02_final_te-07(7-12).pdf)) | Matches a light wind of about 1.7 m/s, which is assumed |
+| Tsky = Ta - 8 K | Swinbank: Tsky = 0.0552 Ta^1.5 ([use in a roof study](https://arxiv.org/pdf/1312.1295)) | Simplification: Swinbank gives about 21 C at 32 C air, clear sky; the app uses 24 C |
+| Clay tile emissivity 0.9 | [Miller, ORNL](https://web.ornl.gov/sci/buildings/conf-archive/2010%20B11%20papers/64_Miller.pdf) | Measured on a pigmented clay tile |
+
+Still assumptions: clay tile U (4.5), indoor temperature (30 C, a chosen scenario), light wind speed and all prices.
